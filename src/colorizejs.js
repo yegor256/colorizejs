@@ -4,13 +4,12 @@
 $.fn.colorize = function(colors) {
   var data = parseFloat(this.text());
   var keys = Object.keys(colors)
-    .map(function (k) { return parseInt(k); })
-    .sort(function (a,b) { return a - b; })
+    .sort(function (a, b) { return parseFloat(a) - parseFloat(b); })
     .reverse();
   var used = '';
   for (var i = 0; i < keys.length; ++i) {
     var max = keys[i];
-    if (data >= max) {
+    if (data >= parseFloat(max)) {
       var c = colors[max];
       if (c.startsWith('.')) {
         this.addClass(c.substring(1));
