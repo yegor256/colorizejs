@@ -36,3 +36,38 @@ describe('colorizejs colors', () => {
     expect(div.attr('style')).toBe('color: green;');
   });
 });
+
+describe('colorizejs', () => {
+  it('should support fractional class thresholds', () => {
+    const div = $('<div/>');
+    const settings = { 0.5: '.half' };
+    div.text('0.7').colorize(settings);
+    expect(div.attr('class')).toBe('half');
+    div.text('0.5').colorize(settings);
+    expect(div.attr('class')).toBe('half');
+    div.text('0.2').colorize(settings);
+    expect(div.attr('class')).toBe('');
+  });
+
+  it('should support fractional color thresholds', () => {
+    const div = $('<div style="color:yellow;"/>');
+    const settings = { 0.75: 'red', 0.5: 'green' };
+    div.text('0.2').colorize(settings);
+    expect(div.attr('style')).toBe('color:yellow;');
+    div.text('0.7').colorize(settings);
+    expect(div.attr('style')).toBe('color: green;');
+    div.text('0.8').colorize(settings);
+    expect(div.attr('style')).toBe('color: red;');
+  });
+
+  it('should support negative fractional thresholds', () => {
+    const div = $('<div/>');
+    const settings = { '-0.5': '.neg', '-1.5': '.lower' };
+    div.text('-0.2').colorize(settings);
+    expect(div.attr('class')).toBe('neg');
+    div.text('-0.8').colorize(settings);
+    expect(div.attr('class')).toBe('lower');
+    div.text('-2.0').colorize(settings);
+    expect(div.attr('class')).toBe('');
+  });
+});
