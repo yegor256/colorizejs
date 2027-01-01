@@ -7,7 +7,7 @@ global.window = window;
 global.$ = require('jquery');
 require('../src/colorizejs');
 
-describe('colorizejs', () => {
+describe('colorizejs classes', () => {
   const div = $('<div/>');
   const settings = { 30: '.highest', 20: '.middle', 10: '.lowest' };
   it('should set the applicable class', () => {
@@ -22,7 +22,7 @@ describe('colorizejs', () => {
   });
 });
 
-describe('colorizejs', () => {
+describe('colorizejs colors', () => {
   const div = $('<div style="color:yellow;"/>');
   const settings = { 30: 'red', 20: '#ddd', 10: 'green' };
   it('should set the applicable color', () => {
